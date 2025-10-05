@@ -62,7 +62,7 @@ const CandleCollectionsPage: React.FC = () => {
               <div className="flex flex-col gap-20">
                 {candleCollections.map((candle, index) => (
                   <div key={candle.name} className={`flex flex-col lg:flex-row items-center text-center lg:text-left gap-10 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''} bg-card rounded-xl shadow-md overflow-hidden p-6`}>
-                    <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 overflow-hidden flex-shrink-0 group">
+                    <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-1/2 lg:h-auto overflow-hidden flex-shrink-0 group">
                       <Image
                         src={candle.image}
                         alt={candle.alt}
