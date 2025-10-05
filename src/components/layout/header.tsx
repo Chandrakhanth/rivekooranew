@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -69,6 +70,9 @@ export function Header() {
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
                         <Link href="/essential-oils">Our Essential Oil Collection</Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link href="/our-candle-collections">Our Candle Collections</Link>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </div>
@@ -150,6 +154,14 @@ export function Header() {
                                   className="block text-foreground hover:text-primary"
                                 >
                                   Our Essential Oil Collection
+                                </Link>
+                              </SheetClose>
+                              <SheetClose asChild>
+                                <Link
+                                  href="/our-candle-collections"
+                                  className="block text-foreground hover:text-primary"
+                                >
+                                  Our Candle Collections
                                 </Link>
                               </SheetClose>
                             </div>
