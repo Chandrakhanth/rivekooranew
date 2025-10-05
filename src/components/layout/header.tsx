@@ -14,6 +14,7 @@ import {
   DropdownMenuItem
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -49,7 +50,7 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
         {/* Desktop Nav */}
-        <nav className="hidden md:flex space-x-6">
+        <nav className="hidden md:flex items-center space-x-6">
           {navItems.map((item) => {
             if (item.label === "Our Scents") {
               return (
@@ -93,17 +94,22 @@ export function Header() {
               </Link>
             );
           })}
+          <div className="pl-4">
+            <ThemeToggle />
+          </div>
         </nav>
 
         {/* Mobile Nav */}
-        <div className="md:hidden">
+        <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle />
           <Sheet>
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  isScrolled ? "text-foreground/90" : "text-black hover:text-primary"
+                  "text-foreground hover:text-primary",
+                  !isScrolled && "text-black"
                 )}
               >
                 <Menu className="h-6 w-6" />
