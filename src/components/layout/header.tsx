@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/s
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useTheme } from 'next-themes';
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -21,15 +22,14 @@ const navItems = [
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
-      // Sets scrolled to true if user scrolls more than 10px
       setIsScrolled(window.scrollY > 10);
     };
 
     window.addEventListener('scroll', handleScroll);
-    // Call handler right away so state is correct on initial render
     handleScroll();
 
     return () => window.removeEventListener('scroll', handleScroll);
@@ -54,7 +54,7 @@ export function Header() {
               href={item.href}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
-                isScrolled ? "text-foreground/90" : "text-white"
+                 isScrolled ? "text-foreground" : "text-white"
               )}
             >
               {item.label}
@@ -75,7 +75,7 @@ export function Header() {
                 size="icon"
                 className={cn(
                   "hover:text-primary",
-                  isScrolled ? "text-foreground/90" : "text-white"
+                  isScrolled ? "text-foreground" : "text-white"
                 )}
               >
                 <Menu className="h-6 w-6" />
