@@ -24,14 +24,19 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      // Sets scrolled to true if user scrolls more than 10px
+      setIsScrolled(window.scrollY > 10);
     };
 
     window.addEventListener('scroll', handleScroll);
+    // Call handler right away so state is correct on initial render
     handleScroll();
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Define text color based on scroll state for better readability
+  const textColorClass = isScrolled ? "text-foreground/90" : "text-white";
 
   return (
     <header
@@ -39,7 +44,7 @@ export function Header() {
         "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
         isScrolled
           ? "bg-background/80 backdrop-blur-lg shadow-md border-b border-border/30"
-          : "bg-transparent backdrop-blur-md border-b border-transparent"
+          : "bg-transparent border-b border-transparent"
       )}
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -52,7 +57,7 @@ export function Header() {
               href={item.href}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
-                isScrolled ? "text-foreground/90" : "text-black hover:text-primary"
+                textColorClass
               )}
             >
               {item.label}
@@ -72,8 +77,8 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  "text-foreground hover:text-primary",
-                  !isScrolled && "text-black"
+                  "hover:text-primary",
+                  textColorClass
                 )}
               >
                 <Menu className="h-6 w-6" />
