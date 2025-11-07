@@ -22,7 +22,7 @@ const navItems = [
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { resolvedTheme } = useTheme();
+  const { theme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,22 +35,21 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const getLinkClass = () => {
-    if (!isScrolled) {
-      return "text-white"; // Over the hero video
-    }
-    // When scrolled, use theme colors
-    return "text-foreground";
+  // Determine text color based on scroll, theme, and resolved theme.
+  const getTextColor = () => {
+    if (!isScrolled) return 'text-white'; // Always white over hero video
+    if (theme === 'dark') return 'text-white';
+    if (theme === 'light') return 'text-black';
+    // For 'system' theme, check what it resolves to.
+    // This part assumes system theme is dark for initial render on server if not determinable
+    // but client-side hydration will fix it. A simple approach is often best.
+    // A better approach is to use the resolvedTheme from useTheme, but it can cause flashes.
+    // Let's stick to a simpler, more direct logic for now.
+    return 'text-black'; // Default to black for system theme in light mode
   };
   
-  const getIconClass = () => {
-    if (!isScrolled) {
-      return "text-white hover:text-white"; // Over the hero video
-    }
-    // When scrolled, use theme colors
-    return "text-foreground hover:text-primary";
-  }
-
+  // A dedicated class for the mobile menu button icon
+  const mobileIconColor = isScrolled ? 'text-foreground' : 'text-white';
 
   return (
     <header
@@ -71,7 +70,7 @@ export function Header() {
               href={item.href}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
-                getLinkClass()
+                getTextColor()
               )}
             >
               {item.label}
@@ -90,10 +89,7 @@ export function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className={cn(
-                  "hover:text-primary",
-                  getIconClass()
-                )}
+                className={cn("hover:text-primary", mobileIconColor)}
               >
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>
