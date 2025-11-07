@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface ProductCardProps {
@@ -6,9 +7,16 @@ interface ProductCardProps {
   description: string;
   imageUrl: string;
   imageHint?: string;
+  link?: string;
 }
 
-export function ProductCard({ name, description, imageUrl, imageHint = "product" }: ProductCardProps) {
+export function ProductCard({ name, description, imageUrl, imageHint = "product", link }: ProductCardProps) {
+  const titleContent = (
+    <CardTitle className="text-2xl font-semibold text-primary mb-3 hover:text-accent transition-colors">
+      {name}
+    </CardTitle>
+  );
+  
   return (
     <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card w-full">
       <div className="md:flex">
@@ -23,7 +31,7 @@ export function ProductCard({ name, description, imageUrl, imageHint = "product"
           />
         </div>
         <div className="p-6 flex flex-col justify-center md:w-2/3 lg:w-3/4 xl:w-4/5">
-          <CardTitle className="text-2xl font-semibold text-primary mb-3">{name}</CardTitle>
+          {link ? <Link href={link}>{titleContent}</Link> : titleContent}
           <p className="text-base text-foreground/80 leading-relaxed">{description}</p>
         </div>
       </div>
