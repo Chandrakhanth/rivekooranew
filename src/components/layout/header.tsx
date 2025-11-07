@@ -3,29 +3,24 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Logo } from '@/components/logo';
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem
-} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
 
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Our Scents', href: '/our-scents' },
+  { label: 'Essential Oils', href: '/essential-oils' },
+  { label: 'Candle Collections', href: '/our-candle-collections' },
   { label: 'About Us', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ];
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileScentsOpen, setIsMobileScentsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,49 +46,18 @@ export function Header() {
         <Logo />
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center space-x-6">
-          {navItems.map((item) => {
-            if (item.label === "Our Scents") {
-              return (
-                <DropdownMenu key={item.label}>
-                  <div className="relative group">
-                    <DropdownMenuTrigger
-                      className={cn(
-                        "text-sm font-medium transition-colors flex items-center space-x-1",
-                        isScrolled ? "text-foreground/90" : "text-black hover:text-primary"
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown className="h-4 w-4" />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      <DropdownMenuItem asChild>
-                        <Link href="/our-scents">Our Scent Collection</Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
-                        <Link href="/essential-oils">Our Essential Oil Collection</Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild>
-                        <Link href="/our-candle-collections">Our Candle Collections</Link>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </div>
-                </DropdownMenu>
-              );
-            }
-
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={cn(
-                  "text-sm font-medium hover:text-primary transition-colors",
-                  isScrolled ? "text-foreground/90" : "text-black hover:text-primary"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={cn(
+                "text-sm font-medium hover:text-primary transition-colors",
+                isScrolled ? "text-foreground/90" : "text-black hover:text-primary"
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
           <div className="pl-4">
             <ThemeToggle />
           </div>
@@ -128,65 +92,16 @@ export function Header() {
                   </SheetClose>
                 </div>
                 <nav className="flex flex-col space-y-4">
-                  {navItems.map((item) => {
-                    if (item.label === "Our Scents") {
-                      return (
-                        <div key={item.label}>
-                          <button
-                            onClick={() => setIsMobileScentsOpen(!isMobileScentsOpen)}
-                            className="text-lg font-medium text-foreground hover:text-primary flex items-center justify-between w-full py-2"
-                          >
-                            <span>Our Scents</span>
-                            <ChevronDown
-                              className={cn(
-                                "h-5 w-5 transition-transform",
-                                isMobileScentsOpen && "rotate-180"
-                              )}
-                            />
-                          </button>
-                          {isMobileScentsOpen && (
-                            <div className="pl-4 space-y-2">
-                              <SheetClose asChild>
-                                <Link
-                                  href="/our-scents"
-                                  className="block text-foreground hover:text-primary"
-                                >
-                                  Our Scent Collection
-                                </Link>
-                              </SheetClose>
-                              <SheetClose asChild>
-                                <Link
-                                  href="/essential-oils"
-                                  className="block text-foreground hover:text-primary"
-                                >
-                                  Our Essential Oil Collection
-                                </Link>
-                              </SheetClose>
-                              <SheetClose asChild>
-                                <Link
-                                  href="/our-candle-collections"
-                                  className="block text-foreground hover:text-primary"
-                                >
-                                  Our Candle Collections
-                                </Link>
-                              </SheetClose>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    }
-
-                    return (
-                      <SheetClose key={item.label} asChild>
-                        <Link
-                          href={item.href}
-                          className="text-lg font-medium text-foreground hover:text-primary transition-colors py-2"
-                        >
-                          {item.label}
-                        </Link>
-                      </SheetClose>
-                    );
-                  })}
+                  {navItems.map((item) => (
+                    <SheetClose key={item.label} asChild>
+                      <Link
+                        href={item.href}
+                        className="text-lg font-medium text-foreground hover:text-primary transition-colors py-2"
+                      >
+                        {item.label}
+                      </Link>
+                    </SheetClose>
+                  ))}
                 </nav>
               </div>
             </SheetContent>
