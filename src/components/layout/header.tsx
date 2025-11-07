@@ -35,9 +35,6 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Define text color based on scroll state for better readability
-  const textColorClass = isScrolled ? "text-foreground/90" : "text-white";
-
   return (
     <header
       className={cn(
@@ -57,14 +54,14 @@ export function Header() {
               href={item.href}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
-                textColorClass
+                isScrolled ? "text-foreground/90" : "text-white"
               )}
             >
               {item.label}
             </Link>
           ))}
           <div className="pl-4">
-            <ThemeToggle />
+             <ThemeToggle />
           </div>
         </nav>
 
@@ -78,7 +75,7 @@ export function Header() {
                 size="icon"
                 className={cn(
                   "hover:text-primary",
-                  textColorClass
+                  isScrolled ? "text-foreground/90" : "text-white"
                 )}
               >
                 <Menu className="h-6 w-6" />
