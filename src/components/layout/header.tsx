@@ -22,7 +22,7 @@ const navItems = [
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,6 +34,23 @@ export function Header() {
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const getLinkClass = () => {
+    if (!isScrolled) {
+      return "text-white"; // Over the hero video
+    }
+    // When scrolled, use theme colors
+    return "text-foreground";
+  };
+  
+  const getIconClass = () => {
+    if (!isScrolled) {
+      return "text-white hover:text-white"; // Over the hero video
+    }
+    // When scrolled, use theme colors
+    return "text-foreground hover:text-primary";
+  }
+
 
   return (
     <header
@@ -54,7 +71,7 @@ export function Header() {
               href={item.href}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
-                 isScrolled ? "text-foreground" : "text-white"
+                getLinkClass()
               )}
             >
               {item.label}
@@ -75,7 +92,7 @@ export function Header() {
                 size="icon"
                 className={cn(
                   "hover:text-primary",
-                  isScrolled ? "text-foreground" : "text-white"
+                  getIconClass()
                 )}
               >
                 <Menu className="h-6 w-6" />
