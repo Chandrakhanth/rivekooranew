@@ -36,6 +36,62 @@ const candleCollections = [
     alt: 'Jasmine and Pink Lotus Candle',
     hint: 'candle floral',
   },
+  {
+    name: 'Lavender Organic',
+    description: 'Promotes relaxation, reduces stress & anxiety, ideal for bedrooms & meditation spaces.',
+    image: 'https://picsum.photos/seed/candle5/600/600',
+    alt: 'Lavender Organic Candle',
+    hint: 'candle lavender',
+  },
+  {
+    name: 'Ginger',
+    description: 'Energizing & uplifting, stimulates focus, great for study/work areas or cold weather ambience.',
+    image: 'https://picsum.photos/seed/candle6/600/600',
+    alt: 'Ginger Candle',
+    hint: 'candle ginger',
+  },
+  {
+    name: 'Lemon',
+    description: 'Refreshes the air, improves mood & alertness, perfect for kitchens, bathrooms & daytime use.',
+    image: 'https://picsum.photos/seed/candle7/600/600',
+    alt: 'Lemon Candle',
+    hint: 'candle lemon',
+  },
+  {
+    name: 'Rose Geranium',
+    description: 'Balances emotions, promotes harmony, great for living rooms or self-care rituals.',
+    image: 'https://picsum.photos/seed/candle8/600/600',
+    alt: 'Rose Geranium Candle',
+    hint: 'candle rose',
+  },
+  {
+    name: 'Fennel',
+    description: 'Purifying, soothing digestion-related stress, creates a cozy & grounding environment.',
+    image: 'https://picsum.photos/seed/candle9/600/600',
+    alt: 'Fennel Candle',
+    hint: 'candle fennel',
+  },
+  {
+    name: 'Davana',
+    description: 'Enhances meditation & spiritual focus, ideal for yoga studios or quiet spaces.',
+    image: 'https://picsum.photos/seed/candle10/600/600',
+    alt: 'Davana Candle',
+    hint: 'candle davana',
+  },
+  {
+    name: 'Rosemary',
+    description: 'Boosts concentration, clears the mind, great for offices, study rooms & invigorating morning rituals.',
+    image: 'https://picsum.photos/seed/candle11/600/600',
+    alt: 'Rosemary Candle',
+    hint: 'candle rosemary',
+  },
+  {
+    name: 'Palmarosa',
+    description: 'Uplifts mood, promotes calm and emotional balance, ideal for bedrooms, bathrooms, or self-care rituals.',
+    image: 'https://picsum.photos/seed/candle12/600/600',
+    alt: 'Palmarosa Candle',
+    hint: 'candle palmarosa',
+  },
 ];
 
 const CandleCollectionsPage: React.FC = () => {
