@@ -21,6 +21,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'RIVE KOORA - Natural Aroma Products',
   description: 'Discover the finest natural aroma products from Australia. Embrace tranquility and nature with RIVE KOORA.',
+  icons: {
+    icon: '/images/logo-1.png',
+  },
 };
 
 export default function RootLayout({
