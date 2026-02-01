@@ -33,7 +33,7 @@ const EssentialOilsPage: React.FC = () => {
               <div className="flex flex-col gap-16">
                 {essentialOils.map((oil, index) => (
                   <div key={oil.name} className={`group flex flex-col lg:flex-row items-center text-center lg:text-left gap-10 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''} bg-card rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden p-6 border border-border/20`}>
-                    <div className="relative w-full h-80 lg:w-1/2 lg:h-96 overflow-hidden flex-shrink-0 rounded-lg">
+                    <div className="relative w-full max-w-sm mx-auto lg:mx-0 lg:w-1/2 lg:max-w-none aspect-square overflow-hidden flex-shrink-0 rounded-lg">
                       <Image
                         src={oil.image}
                         alt={oil.alt}
