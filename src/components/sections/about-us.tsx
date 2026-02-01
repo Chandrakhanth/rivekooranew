@@ -68,13 +68,13 @@ export function AboutUsSection() {
         <Slider {...sliderSettings}>
           {sliderImages.map((image, index) => (
             <div key={index} className="px-2">
-              <div className="rounded-lg overflow-hidden shadow-lg">
+              <div className="rounded-lg overflow-hidden shadow-lg relative aspect-[3/2]">
                 <Image
                   src={image.src}
                   alt={image.alt}
-                  width={600}
-                  height={400}
-                  className="object-cover w-full h-auto aspect-[3/2]"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
                   data-ai-hint={image.hint}
                 />
               </div>
