@@ -9,15 +9,13 @@ export function HeroSection() {
       className="relative bg-background/70 h-screen flex items-center animate-fade-in-up"
     >
       <div className="absolute inset-0 z-0">
-        <video
-          // Ensure your video file is at public/images/video.mp4
-          src="/images/video.mp4"
-          className="w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="Background video of natural scenery"
+        <iframe
+          src="https://player.vimeo.com/video/1160786469?autoplay=1&muted=1&loop=1&background=1&byline=0&title=0"
+          className="w-full h-full"
+          frameBorder="0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Rive Koora Brand Video"
         />
         {/* Optional: Add a semi-transparent overlay if video contrast is an issue */}
         <div className="absolute inset-0 bg-black/30"></div>
