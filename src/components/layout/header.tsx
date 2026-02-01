@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
@@ -21,6 +22,11 @@ const navItems = [
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  const onHomePage = pathname === '/';
+
+  // Set text color based on scroll position and whether we are on the home page
+  const textColorClass = isScrolled || !onHomePage ? 'text-foreground' : 'text-white';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,7 +34,7 @@ export function Header() {
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    handleScroll(); // Check scroll position on initial render
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -54,20 +60,20 @@ export function Header() {
               rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
-                isScrolled ? "text-foreground" : "text-white"
+                textColorClass
               )}
             >
               {item.label}
             </Link>
           ))}
-          <div className={cn("pl-4", isScrolled ? "" : "text-white")}>
+          <div className={cn("pl-4", textColorClass)}>
              <ThemeToggle />
           </div>
         </nav>
 
         {/* Mobile Nav */}
         <div className="md:hidden flex items-center gap-2">
-          <div className={cn(isScrolled ? "text-foreground" : "text-white")}>
+          <div className={cn(textColorClass)}>
             <ThemeToggle />
           </div>
           <Sheet>
@@ -75,7 +81,7 @@ export function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className={cn("hover:text-primary", isScrolled ? "text-foreground" : "text-white")}
+                className={cn("hover:text-primary", textColorClass)}
               >
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>
