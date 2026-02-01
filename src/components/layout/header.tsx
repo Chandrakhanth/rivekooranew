@@ -37,7 +37,7 @@ export function Header() {
 
   // Determine text color based on scroll, theme, and resolved theme.
   const getTextColor = () => {
-    if (!isScrolled) return 'text-white'; // Always white over hero video
+    if (!isScrolled) return 'text-black'; // Always white over hero video
     if (theme === 'dark') return 'text-white';
     if (theme === 'light') return 'text-black';
     // For 'system' theme, check what it resolves to.

@@ -1,6 +1,8 @@
 
 import { Container } from '@/components/container';
 import { ProductCard } from '@/components/product-card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const products = [
   {
@@ -40,6 +42,11 @@ export function FeaturedProductsSection() {
           {products.map((product) => (
             <ProductCard key={product.name} {...product} />
           ))}
+        </div>
+        <div className="mt-12 text-center">
+            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Link href="https://rivekoora.com/" target="_blank" rel="noopener noreferrer">Shop Now</Link>
+            </Button>
         </div>
       </Container>
     </section>

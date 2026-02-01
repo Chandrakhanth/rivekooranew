@@ -9,6 +9,62 @@ import { Button } from '@/components/ui/button';
 
 const candleCollections = [
   {
+    name: 'Sandalwood & Vanilla Bean',
+    description: 'A creamy, woody blend that promotes a sense of calm and comfort, perfect for unwinding.',
+    image: 'https://picsum.photos/seed/candle1/600/600',
+    alt: 'Sandalwood & Vanilla Bean Candle',
+    hint: 'candle sandalwood',
+  },
+  {
+    name: 'Eucalyptus & Spearmint',
+    description: 'An invigorating and fresh aroma that clears the mind and enhances focus, ideal for workspaces.',
+    image: 'https://picsum.photos/seed/candle2/600/600',
+    alt: 'Eucalyptus & Spearmint Candle',
+    hint: 'candle eucalyptus',
+  },
+  {
+    name: 'Amber & Teakwood',
+    description: 'A warm, musky scent with earthy undertones, creating a sophisticated and cozy atmosphere.',
+    image: 'https://picsum.photos/seed/candle3/600/600',
+    alt: 'Amber & Teakwood Candle',
+    hint: 'candle amber',
+  },
+  {
+    name: 'Jasmine & Neroli',
+    description: 'A sweet, floral fragrance that uplifts the spirit and brings a touch of blossoming gardens indoors.',
+    image: 'https://picsum.photos/seed/candle4/600/600',
+    alt: 'Jasmine & Neroli Candle',
+    hint: 'candle jasmine',
+  },
+  {
+    name: 'Cedarwood & Spice',
+    description: 'A rich, spicy aroma with a woody base, perfect for creating a warm and inviting winter ambiance.',
+    image: 'https://picsum.photos/seed/candle5/600/600',
+    alt: 'Cedarwood & Spice Candle',
+    hint: 'candle cedarwood',
+  },
+  {
+    name: 'Coconut & Lime Verbena',
+    description: 'A zesty, tropical blend that brings a refreshing and energetic vibe to any room.',
+    image: 'https://picsum.photos/seed/candle6/600/600',
+    alt: 'Coconut & Lime Verbena Candle',
+    hint: 'candle coconut',
+  },
+  {
+    name: 'Fig & Rhubarb',
+    description: 'A unique, fruity fragrance with a tart edge, perfect for kitchens and dining areas.',
+    image: 'https://picsum.photos/seed/candle7/600/600',
+    alt: 'Fig & Rhubarb Candle',
+    hint: 'candle fig',
+  },
+  {
+    name: 'Peony & Blush Suede',
+    description: 'A delicate and luxurious floral scent that adds a touch of elegance and romance to your space.',
+    image: 'https://picsum.photos/seed/candle8/600/600',
+    alt: 'Peony & Blush Suede Candle',
+    hint: 'candle peony',
+  },
+  {
     name: 'Lavender Organic',
     description: 'Promotes relaxation, reduces stress & anxiety, ideal for bedrooms & meditation spaces.',
     image: '/images/lavendercandle.jpg',
@@ -116,9 +172,16 @@ const CandleCollectionsPage: React.FC = () => {
               <p className="text-xl text-foreground/90 mb-6">
                   Interested in a custom scent or wholesale order?
               </p>
-              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                <Link href="/#contact">Contact Our Specialists</Link>
-              </Button>
+              <div className="flex flex-wrap justify-center items-center gap-4">
+                  <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                    <Link href="/#contact">Contact Our Specialists</Link>
+                  </Button>
+                  <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                      <Link href="https://rivekoora.com/" target="_blank" rel="noopener noreferrer">
+                          Shop Now
+                      </Link>
+                  </Button>
+              </div>
             </Container>
           </section>
         </main>

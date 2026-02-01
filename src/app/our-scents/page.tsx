@@ -177,11 +177,18 @@ export default function OurScentsPage() {
                 <p className="text-xl text-foreground/90 mb-6">
                     Looking for something specific or have a custom requirement?
                 </p>
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                    <Link href="/#contact">
-                        Contact Our Specialists <ArrowRight className="ml-2 h-5 w-5" />
-                    </Link>
-                </Button>
+                <div className="flex flex-wrap justify-center items-center gap-4">
+                    <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                        <Link href="/#contact">
+                            Contact Our Specialists <ArrowRight className="ml-2 h-5 w-5" />
+                        </Link>
+                    </Button>
+                    <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                        <Link href="https://rivekoora.com/" target="_blank" rel="noopener noreferrer">
+                            Shop Now
+                        </Link>
+                    </Button>
+                </div>
             </Container>
         </section>
       </main>
