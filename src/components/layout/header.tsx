@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet';
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -17,6 +17,7 @@ const navItems = [
   { label: 'Essential Oils', href: '/essential-oils' },
   { label: 'About Us', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
+  { label: 'Shop Now', href: 'https://rivekoora.com/', target: '_blank' },
 ];
 
 export function Header() {
@@ -35,9 +36,9 @@ export function Header() {
   }, []);
 
   const getTextColor = () => {
-    const isDark = theme === 'dark' || resolvedTheme === 'dark';
+    const currentTheme = theme === 'system' ? resolvedTheme : theme;
     if (!isScrolled) return 'text-white';
-    return isDark ? 'text-white' : 'text-black';
+    return currentTheme === 'dark' ? 'text-white' : 'text-black';
   };
   
   const mobileIconColor = isScrolled ? 'text-foreground' : 'text-white';
@@ -55,10 +56,12 @@ export function Header() {
         <Logo />
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center space-x-6">
-          {navItems.map((item) => (
+          {navItems.map((item: any) => (
             <Link
               key={item.label}
               href={item.href}
+              target={item.target}
+              rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
                 getTextColor()
@@ -87,6 +90,7 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-full max-w-xs bg-background p-6">
+              <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="flex flex-col space-y-6">
                 <div className="flex justify-between items-center">
                   <Logo />
@@ -98,10 +102,12 @@ export function Header() {
                   </SheetClose>
                 </div>
                 <nav className="flex flex-col space-y-4">
-                  {navItems.map((item) => (
+                  {navItems.map((item: any) => (
                     <SheetClose key={item.label} asChild>
                       <Link
                         href={item.href}
+                        target={item.target}
+                        rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
                         className="text-lg font-medium text-foreground hover:text-primary transition-colors py-2"
                       >
                         {item.label}
