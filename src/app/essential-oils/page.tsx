@@ -39,7 +39,7 @@ const EssentialOilsPage: React.FC = () => {
                         alt={oil.alt}
                         fill
                         sizes="(max-width: 1023px) 100vw, 50vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="object-contain group-hover:scale-105 transition-transform duration-300"
                         data-ai-hint={oil.hint}
                       />
                     </div>
