@@ -15,14 +15,13 @@ const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Our Scents', href: '/our-scents' },
   { label: 'Essential Oils', href: '/essential-oils' },
-  { label: 'Candle Collections', href: '/our-candle-collections' },
   { label: 'About Us', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ];
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { theme } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,20 +34,12 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Determine text color based on scroll, theme, and resolved theme.
   const getTextColor = () => {
-    if (!isScrolled) return 'text-black'; // Always white over hero video
-    if (theme === 'dark') return 'text-white';
-    if (theme === 'light') return 'text-black';
-    // For 'system' theme, check what it resolves to.
-    // This part assumes system theme is dark for initial render on server if not determinable
-    // but client-side hydration will fix it. A simple approach is often best.
-    // A better approach is to use the resolvedTheme from useTheme, but it can cause flashes.
-    // Let's stick to a simpler, more direct logic for now.
-    return 'text-black'; // Default to black for system theme in light mode
+    const isDark = theme === 'dark' || resolvedTheme === 'dark';
+    if (!isScrolled) return 'text-white';
+    return isDark ? 'text-white' : 'text-black';
   };
   
-  // A dedicated class for the mobile menu button icon
   const mobileIconColor = isScrolled ? 'text-foreground' : 'text-white';
 
   return (
