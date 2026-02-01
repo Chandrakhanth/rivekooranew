@@ -14,97 +14,97 @@ body {
 
 @layer base {
   :root {
-    /* Sage Green, Cream & Gold Accent Palette */
-    --background: 45 30% 97%; /* Cream White */
-    --foreground: 100 15% 25%; /* Dark Sage Green-Gray */
+    /* Refined Neutral Palette with Gold Accent */
+    --background: 240 10% 99%;      /* Almost White */
+    --foreground: 220 15% 20%;      /* Dark Slate Blue */
 
-    --muted: 90 20% 92%; /* Very Light Sage */
-    --muted-foreground: 100 15% 45%; /* Medium Sage Green-Gray */
+    --muted: 220 15% 94%;           /* Light Slate Gray */
+    --muted-foreground: 220 10% 45%;/* Medium Slate Gray */
 
-    --popover: 45 30% 98%; /* Light Cream */
-    --popover-foreground: 100 15% 25%; /* Dark Sage Green-Gray */
+    --popover: 0 0% 100%;            /* White */
+    --popover-foreground: 220 15% 20%; /* Dark Slate Blue */
 
-    --card: 0 0% 100%; /* White */
-    --card-foreground: 100 15% 25%; /* Dark Sage Green-Gray */
+    --card: 0 0% 100%;               /* White */
+    --card-foreground: 220 15% 20%;  /* Dark Slate Blue */
 
-    --border: 90 15% 85%; /* Light Sage Border */
-    --input: 90 25% 94%; /* Very Light Sage Input */
+    --border: 220 15% 90%;           /* Light Gray Border */
+    --input: 220 15% 96%;            /* Very Light Gray Input */
 
-    --primary: 100 30% 40%; /* Deep Sage Green */
-    --primary-foreground: 45 30% 97%; /* Cream White for text on primary */
+    --primary: 220 40% 40%;          /* Rich Slate Blue */
+    --primary-foreground: 210 40% 98%;/* Off-white for text on primary */
 
-    --secondary: 90 35% 75%; /* Soft Sage Green */
-    --secondary-foreground: 100 30% 25%; /* Darker Sage for text on secondary */
+    --secondary: 220 20% 75%;         /* Soft Slate Blue */
+    --secondary-foreground: 220 15% 25%; /* Darker slate for text on secondary */
+    
+    --accent: 45 85% 55%;            /* Vibrant Gold */
+    --accent-foreground: 45 100% 10%;  /* Dark Brown for text on accent */
+    
+    --destructive: 0 72% 51%;        /* Bright Red */
+    --destructive-foreground: 0 0% 98%;
 
-    --accent: 40 70% 60%; /* Muted Gold */
-    --accent-foreground: 50 100% 5%; /* Dark Brown for text on accent */
-
-    --destructive: 0 72% 51%; /* Bright Red (kept for standard destructive actions) */
-    --destructive-foreground: 0 0% 98%; /* Light Gray for text on destructive */
-
-    --ring: 100 30% 50%; /* Slightly Lighter Sage Green for focus rings */
+    --ring: 220 40% 50%;             /* Slate Blue for focus rings */
     --radius: 0.5rem;
 
-    --chart-1: 100 30% 45%; /* Deep Sage Green variant */
-    --chart-2: 40 65% 55%;  /* Muted Gold variant */
-    --chart-3: 90 20% 70%;  /* Light Sage variant */
-    --chart-4: 45 25% 80%;  /* Cream variant */
-    --chart-5: 100 15% 50%; /* Medium Sage Green-Gray variant */
+    --chart-1: 220 40% 45%;
+    --chart-2: 45 80% 60%;
+    --chart-3: 220 20% 70%;
+    --chart-4: 45 30% 80%;
+    --chart-5: 220 15% 55%;
     
-    --sidebar-background: 45 25% 95%; 
-    --sidebar-foreground: 100 15% 30%;
-    --sidebar-primary: 100 30% 40%;
-    --sidebar-primary-foreground: 45 30% 97%;
-    --sidebar-accent: 90 20% 90%;
-    --sidebar-accent-foreground: 100 15% 25%;
-    --sidebar-border: 90 15% 82%;
-    --sidebar-ring: 100 30% 50%;
+    --sidebar-background: 220 15% 96%;
+    --sidebar-foreground: 220 15% 25%;
+    --sidebar-primary: 220 40% 40%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 220 15% 92%;
+    --sidebar-accent-foreground: 220 15% 20%;
+    --sidebar-border: 220 15% 85%;
+    --sidebar-ring: 220 40% 50%;
   }
 
   .dark {
-    --background: 100 10% 12%; /* Very Dark Sage Green-Gray */
-    --foreground: 90 20% 85%; /* Light Sage for text */
+    --background: 220 15% 10%;       /* Very Dark Slate Blue */
+    --foreground: 220 10% 85%;       /* Light Gray for text */
 
-    --muted: 100 8% 20%; /* Dark Sage Muted */
-    --muted-foreground: 90 15% 65%; /* Medium-Light Sage Muted Text */
+    --muted: 220 15% 20%;           /* Dark Slate Muted */
+    --muted-foreground: 220 10% 65%; /* Medium-Light Gray Muted Text */
 
-    --popover: 100 10% 10%; /* Darker Sage Popover */
-    --popover-foreground: 90 20% 85%; /* Light Sage text */
+    --popover: 220 15% 8%;            /* Nearly Black Popover */
+    --popover-foreground: 220 10% 85%; /* Light Gray text */
 
-    --card: 100 9% 15%; /* Dark Sage Card */
-    --card-foreground: 90 20% 85%; /* Light Sage text */
+    --card: 220 15% 12%;            /* Dark Slate Card */
+    --card-foreground: 220 10% 85%;  /* Light Gray text */
 
-    --border: 100 10% 30%; /* Dark Sage Border */
-    --input: 100 10% 32%; /* Dark Sage Input */
+    --border: 220 15% 25%;           /* Dark Slate Border */
+    --input: 220 15% 22%;            /* Dark Slate Input */
 
-    --primary: 100 25% 55%; /* Brighter Sage Green for dark mode */
-    --primary-foreground: 45 30% 95%; /* Very Light Cream for text on primary */
+    --primary: 220 35% 65%;          /* Brighter Slate Blue for dark mode */
+    --primary-foreground: 210 40% 98%;/* Off-white for text on primary */
 
-    --secondary: 90 20% 40%; /* Muted Lighter Sage for dark mode */
-    --secondary-foreground: 90 20% 90%; /* Light Sage for text on secondary */
-
-    --accent: 40 60% 70%; /* Brighter Muted Gold for dark mode */
-    --accent-foreground: 40 50% 10%; /* Very Dark Brown for text on accent */
-
-    --destructive: 0 60% 45%; /* Darker Red */
-    --destructive-foreground: 0 0% 95%; /* Light Gray for text on destructive */
-
-    --ring: 100 25% 60%; /* Brighter Sage Green for focus rings */
+    --secondary: 220 15% 35%;         /* Muted Lighter Slate for dark mode */
+    --secondary-foreground: 220 10% 90%; /* Light Gray for text on secondary */
     
-    --chart-1: 100 25% 55%;
-    --chart-2: 40 60% 65%;
-    --chart-3: 90 15% 60%;
-    --chart-4: 45 20% 70%;
-    --chart-5: 100 10% 50%;
+    --accent: 45 80% 65%;            /* Brighter Gold for dark mode */
+    --accent-foreground: 45 100% 10%;  /* Dark Brown for text on accent */
 
-    --sidebar-background: 100 10% 10%; 
-    --sidebar-foreground: 90 20% 80%; 
-    --sidebar-primary: 100 25% 55%; 
-    --sidebar-primary-foreground: 45 30% 95%; 
-    --sidebar-accent: 100 8% 22%;
-    --sidebar-accent-foreground: 90 20% 85%;
-    --sidebar-border: 100 10% 25%;
-    --sidebar-ring: 100 25% 60%;
+    --destructive: 0 60% 50%;        /* Darker Red */
+    --destructive-foreground: 0 0% 95%;
+
+    --ring: 220 35% 70%;             /* Brighter Slate Blue for focus rings */
+    
+    --chart-1: 220 35% 65%;
+    --chart-2: 45 75% 60%;
+    --chart-3: 220 15% 55%;
+    --chart-4: 45 25% 70%;
+    --chart-5: 220 10% 50%;
+
+    --sidebar-background: 220 15% 8%; 
+    --sidebar-foreground: 220 10% 80%; 
+    --sidebar-primary: 220 35% 65%; 
+    --sidebar-primary-foreground: 210 40% 98%; 
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 220 10% 85%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 220 35% 70%;
   }
 }
 
