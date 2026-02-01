@@ -9,7 +9,6 @@ import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/com
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { useTheme } from 'next-themes';
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -22,7 +21,6 @@ const navItems = [
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { theme, resolvedTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,14 +33,6 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const getTextColor = () => {
-    const currentTheme = theme === 'system' ? resolvedTheme : theme;
-    if (!isScrolled) return 'text-white';
-    return currentTheme === 'dark' ? 'text-white' : 'text-black';
-  };
-  
-  const mobileIconColor = isScrolled ? 'text-foreground' : 'text-white';
-
   return (
     <header
       className={cn(
@@ -52,7 +42,7 @@ export function Header() {
           : "bg-transparent border-b border-transparent"
       )}
     >
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center space-x-6">
@@ -64,26 +54,28 @@ export function Header() {
               rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
               className={cn(
                 "text-sm font-medium hover:text-primary transition-colors",
-                getTextColor()
+                isScrolled ? "text-foreground" : "text-white"
               )}
             >
               {item.label}
             </Link>
           ))}
-          <div className="pl-4">
+          <div className={cn("pl-4", isScrolled ? "" : "text-white")}>
              <ThemeToggle />
           </div>
         </nav>
 
         {/* Mobile Nav */}
         <div className="md:hidden flex items-center gap-2">
-          <ThemeToggle />
+          <div className={cn(isScrolled ? "text-foreground" : "text-white")}>
+            <ThemeToggle />
+          </div>
           <Sheet>
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className={cn("hover:text-primary", mobileIconColor)}
+                className={cn("hover:text-primary", isScrolled ? "text-foreground" : "text-white")}
               >
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>

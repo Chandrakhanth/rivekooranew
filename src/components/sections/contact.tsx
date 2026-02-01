@@ -145,42 +145,35 @@ export function ContactSection() {
           </div>
           <div className="space-y-8">
              <h3 className="text-2xl font-semibold text-primary mb-6">Our Contact Details</h3>
-             <div className="flex items-start space-x-4 p-4 bg-card rounded-lg shadow-sm">
-                <Mail className="h-8 w-8 text-accent mt-1"/>
-                <div className="flex flex-col space-y-2">
-                    <div>
-                        <h4 className="font-semibold text-primary">Contact Us</h4>
-                        <a href="mailto:contactus@rivekoora.com" className="text-foreground/80 hover:text-primary">contactus@rivekoora.com</a>
-
-                    </div>
-                    <div>
-                        <h4 className="font-semibold text-primary">Sales</h4>
-                        <a href="mailto:sales@rivekoora.com" className="text-foreground/80 hover:text-primary">sales@rivekoora.com</a>
-
-                    </div>
-                    <div>
-                        <h4 className="font-semibold text-primary">Founder</h4>
-                        <a href="mailto:poojaprem@rivekoora.com" className="text-foreground/80 hover:text-primary">poojaprem@rivekoora.com</a>
-
-                    </div>
+             <div className="flex items-start space-x-6 p-6 bg-card rounded-lg shadow-sm transition-shadow hover:shadow-md">
+                <div className="flex-shrink-0 w-12 h-12 bg-accent/10 text-accent rounded-full flex items-center justify-center">
+                  <Mail className="h-6 w-6"/>
+                </div>
+                <div className="flex-grow">
+                    <h4 className="font-semibold text-primary text-lg">Email Us</h4>
+                    <a href="mailto:contactus@rivekoora.com" className="block text-foreground/80 hover:text-primary">contactus@rivekoora.com</a>
+                    <a href="mailto:sales@rivekoora.com" className="block text-foreground/80 hover:text-primary">sales@rivekoora.com</a>
+                    <a href="mailto:poojaprem@rivekoora.com" className="block text-foreground/80 hover:text-primary">poojaprem@rivekoora.com</a>
                     <p className="text-sm text-muted-foreground pt-2">We reply within 24 hours</p>
                 </div>
              </div>
 
-
-
-             <div className="flex items-start space-x-4 p-4 bg-card rounded-lg shadow-sm">
-                <Phone className="h-8 w-8 text-accent mt-1"/>
+             <div className="flex items-start space-x-6 p-6 bg-card rounded-lg shadow-sm transition-shadow hover:shadow-md">
+                <div className="flex-shrink-0 w-12 h-12 bg-accent/10 text-accent rounded-full flex items-center justify-center">
+                  <Phone className="h-6 w-6"/>
+                </div>
                 <div>
-                    <h4 className="font-semibold text-primary">Call Us</h4>
-                    <a href="tel:+61400000000" className="text-foreground/80 hover:text-primary">(+61)433794037</a>
+                    <h4 className="font-semibold text-primary text-lg">Call Us</h4>
+                    <a href="tel:+61433794037" className="text-foreground/80 hover:text-primary">(+61) 433 794 037</a>
                     <p className="text-sm text-muted-foreground">Mon - Fri, 9am - 5pm AEST</p>
                 </div>
              </div>
-             <div className="flex items-start space-x-4 p-4 bg-card rounded-lg shadow-sm">
-                <MapPin className="h-8 w-8 text-accent mt-1"/>
+             <div className="flex items-start space-x-6 p-6 bg-card rounded-lg shadow-sm transition-shadow hover:shadow-md">
+                <div className="flex-shrink-0 w-12 h-12 bg-accent/10 text-accent rounded-full flex items-center justify-center">
+                  <MapPin className="h-6 w-6"/>
+                </div>
                 <div>
-                    <h4 className="font-semibold text-primary">Visit Us (By Appointment)</h4>
+                    <h4 className="font-semibold text-primary text-lg">Visit Us (By Appointment)</h4>
                     <p className="text-foreground/80">COMING SOON......</p>
                     <p className="text-sm text-muted-foreground">Online store open 24/7</p>
                 </div>
