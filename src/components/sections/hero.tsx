@@ -6,18 +6,17 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative bg-background/70 h-screen flex items-center animate-fade-in-up"
+      className="relative h-screen flex items-center justify-center overflow-hidden"
     >
-      <div className="absolute inset-0 z-0">
+      <div className="absolute z-0 top-0 left-0 w-full h-full">
         <iframe
           src="https://player.vimeo.com/video/1160786469?autoplay=1&muted=1&loop=1&background=1&byline=0&title=0"
-          className="w-full h-full"
+          className="absolute top-1/2 left-1/2 w-auto min-w-full min-h-full -translate-x-1/2 -translate-y-1/2"
           frameBorder="0"
           allow="autoplay; fullscreen; picture-in-picture"
           loading="lazy"
           title="Rive Koora Brand Video"
         />
-        {/* Optional: Add a semi-transparent overlay if video contrast is an issue */}
         <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
