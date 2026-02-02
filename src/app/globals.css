@@ -3,13 +3,24 @@
 @tailwind components;
 @tailwind utilities;
 
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Prevent horizontal scroll if any element slightly overflows */
+}
+
 html {
   scroll-behavior: smooth !important; /* Ensure smooth scrolling */
 }
 
 body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  overflow-x: hidden; /* Prevent horizontal scroll if any element slightly overflows */
 }
 
 @layer base {
