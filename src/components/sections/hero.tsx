@@ -5,12 +5,12 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative h-screen w-full overflow-hidden"
+      className="relative h-screen w-full overflow-hidden bg-black"
     >
       {/* Background Video */}
       <iframe
         src="https://player.vimeo.com/video/1160786469?autoplay=1&muted=1&loop=1&background=1&byline=0&title=0"
-        className="absolute inset-0 h-full w-full"
+        className="absolute top-1/2 left-1/2 h-auto w-auto min-h-full min-w-full -translate-x-1/2 -translate-y-1/2"
         frameBorder="0"
         allow="autoplay; fullscreen"
         title="Rive Koora Brand Video"
