@@ -92,7 +92,7 @@ export default function OurScentsPage() {
                         </Link>
                     </Button>
                     <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                        <Link href="https://rivekoora.com/" target="_blank" rel="noopener noreferrer">
+                        <Link href="https://shop.rivekoora.com" target="_blank" rel="noopener noreferrer">
                             Shop Now
                         </Link>
                     </Button>

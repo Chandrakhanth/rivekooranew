@@ -66,7 +66,7 @@ export function Footer() {
                 </li>
               ))}
                <li>
-                  <Link href="https://rivekoora.com/" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Link href="https://shop.rivekoora.com" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     Shop Now
                   </Link>
                 </li>

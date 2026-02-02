@@ -17,7 +17,7 @@ const navItems = [
   { label: 'Essential Oils', href: '/essential-oils' },
   { label: 'About Us', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
-  { label: 'Shop Now', href: 'https://rivekoora.com/', target: '_blank' },
+  { label: 'Shop Now', href: 'https://shop.rivekoora.com', target: '_blank' },
 ];
 
 export function Header() {

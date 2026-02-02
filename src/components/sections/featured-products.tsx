@@ -24,7 +24,7 @@ export function FeaturedProductsSection() {
         </div>
         <div className="mt-12 text-center">
           <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Link href="https://rivekoora.com/" target="_blank" rel="noopener noreferrer">Shop Now</Link>
+            <Link href="https://shop.rivekoora.com" target="_blank" rel="noopener noreferrer">Shop Now</Link>
           </Button>
         </div>
       </Container>
