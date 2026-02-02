@@ -10,10 +10,20 @@ export function HeroSection() {
       {/* Background Video */}
       <iframe
         src="https://player.vimeo.com/video/1160786469?autoplay=1&muted=1&loop=1&background=1&byline=0&title=0"
-        className="absolute top-1/2 left-1/2 h-auto w-auto min-h-full min-w-full -translate-x-1/2 -translate-y-1/2"
         frameBorder="0"
         allow="autoplay; fullscreen"
         title="Rive Koora Brand Video"
+        className="pointer-events-none"
+        style={{
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          minWidth: "100vw",
+          minHeight: "100vh",
+          width: "177.77vh", // 16/9 aspect ratio for 100vh height
+          height: "56.25vw", // 16/9 aspect ratio for 100vw width
+        }}
       />
 
       {/* Overlay */}
