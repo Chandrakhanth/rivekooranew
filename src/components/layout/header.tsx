@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -42,7 +41,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300 ease-in-out",
+        "fixed top-0 z-50 w-full transition-all duration-300 ease-in-out",
         isScrolled
           ? "bg-background/80 backdrop-blur-lg shadow-md border-b border-border/30"
           : "bg-transparent border-b border-transparent"

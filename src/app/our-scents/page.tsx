@@ -38,7 +38,7 @@ export default function OurScentsPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background our-scents-page font-sans">
       <Header />
-      <main className="flex-grow">
+      <main className="flex-grow pt-20">
         <section className="py-16 lg:py-24 bg-secondary/10">
           <Container>
             <div className="text-center mb-12">
