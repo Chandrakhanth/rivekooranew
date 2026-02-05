@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Image from 'next/image';
 import { Header } from '@/components/layout/header';
@@ -68,7 +69,7 @@ const EssentialOilsPage: React.FC = () => {
                   <Link href="/#contact">Contact Our Specialists</Link>
                 </Button>
                 <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                  <Link href="https://shop.rivekoora.com" target="_blank" rel="noopener noreferrer">
+                  <Link href="https://shop.rivekoora.com/" target="_blank" rel="noopener noreferrer">
                     Shop Now
                   </Link>
                 </Button>

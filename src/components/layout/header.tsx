@@ -17,7 +17,7 @@ const navItems = [
   { label: 'Essential Oils', href: '/essential-oils' },
   { label: 'About Us', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
-  { label: 'Shop Now', href: 'https://shop.rivekoora.com', target: '_blank' },
+  { label: 'Shop Now', href: 'https://shop.rivekoora.com/', target: '_blank' },
 ];
 
 export function Header() {
@@ -26,7 +26,7 @@ export function Header() {
   const onHomePage = pathname === '/';
 
   // Set text color based on scroll position and whether we are on the home page
-  const textColorClass = isScrolled || !onHomePage ? 'text-foreground' : 'text-white';
+  const textColorClass = onHomePage && !isScrolled ? 'text-white' : 'text-foreground';
 
   useEffect(() => {
     const handleScroll = () => {
